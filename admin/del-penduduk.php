@@ -3,7 +3,7 @@ $id = (int) ($_GET['id'] ?? 0);
 
 if (!empty($id)) {
     token_check();
-    // akun warga & surat milik penduduk ini ikut terhapus lewat foreign key (ON DELETE CASCADE)
+    // akun warga & surat milik penduduk ini ikut terhapus lewat foreign key
     foreach ($db->getWhere("users", ['penduduk_id' => $id]) as $u) {
         foto_hapus($u['id']); // foto profil akun ikut dihapus
     }

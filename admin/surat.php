@@ -1,7 +1,7 @@
 <?php
 $fstatus = $_GET['status'] ?? '';
 $tcari = trim($_POST['tcari'] ?? $_GET['tcari'] ?? '');
-$_GET['tcari'] = $tcari; // supaya kata kunci terbawa ke halaman berikutnya
+$_GET['tcari'] = $tcari;
 $validStatus = ['diajukan', 'diproses', 'selesai', 'ditolak'];
 $per = 10;
 
@@ -28,7 +28,7 @@ function konfirmasi(id) {
   <div class="col-12 col-lg-auto">
     <a href="./?page=surat" class="btn <?= $fstatus === '' ? 'btn-primary' : 'btn-outline-secondary' ?>">Semua</a>
     <?php
-    // warna sama dengan badge_status(): aktif = solid, tidak aktif = outline
+    
     $warnaFilter = ['diajukan' => 'secondary', 'diproses' => 'warning', 'selesai' => 'success', 'ditolak' => 'danger'];
     foreach ($validStatus as $s) { ?>
       <a href="./?page=surat&status=<?= $s ?>" class="btn btn-<?= $fstatus === $s ? '' : 'outline-' ?><?= $warnaFilter[$s] ?>"><?= ucfirst($s) ?></a>

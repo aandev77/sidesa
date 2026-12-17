@@ -13,7 +13,6 @@ $total = (int) $db->sql("select count(*) c from log_aktivitas" . $w, $par)[0]['c
 [$hal, $offset, $pages] = pg_hitung($total, $per);
 $data = $db->sql("select * from log_aktivitas" . $w . " order by waktu desc, id desc limit " . (int) $per . " offset " . (int) $offset, $par);
 
-// warna lencana aksi: gagal/hapus merah, login/logout abu, selebihnya biru
 function badge_aksi($aksi)
 {
     $a = mb_strtolower($aksi);

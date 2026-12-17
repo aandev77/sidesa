@@ -1,5 +1,4 @@
 <?php
-/* Kelola akun warga: lihat dan hapus akun (data penduduk tidak ikut terhapus). */
 $tcari = trim($_POST['tcari'] ?? $_GET['tcari'] ?? '');
 $_GET['tcari'] = $tcari;
 $per = 10;

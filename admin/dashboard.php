@@ -6,7 +6,6 @@ $jmlProses = $db->countWhere("surat", ['status' => 'diproses']);
 $terbaru = $db->sql("select s.*, p.nama from surat s join penduduk p on p.id = s.penduduk_id order by s.waktu desc limit 5");
 
 // --- data diagram ---
-// 1) jenis kelamin
 $jkL = $db->countWhere("penduduk", ['jk' => 'L']);
 $jkP = $db->countWhere("penduduk", ['jk' => 'P']);
 $dJk = [
@@ -14,14 +13,12 @@ $dJk = [
     ['label' => 'Perempuan', 'nilai' => $jkP, 'warna' => '#d63384'],
 ];
 
-// 2) status surat
 $dStatus = [];
 $warnaStatus = ['diajukan' => '#ffc107', 'diproses' => '#0dcaf0', 'selesai' => '#198754', 'ditolak' => '#dc3545'];
 foreach ($warnaStatus as $st => $w) {
     $dStatus[] = ['label' => ucfirst($st), 'nilai' => $db->countWhere("surat", ['status' => $st]), 'warna' => $w];
 }
 
-// 3) permohonan surat 6 bulan terakhir
 $bln = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 $perBulan = [];
 for ($i = 5; $i >= 0; $i--) {

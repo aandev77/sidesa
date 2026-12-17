@@ -1,5 +1,5 @@
 <?php
-ob_start(); // supaya redirect() masih bisa dipakai di dalam halaman
+ob_start();
 require_once '../config.php';
 cek_login('admin', '../login.php');
 $db = new Database();
@@ -7,7 +7,6 @@ require_once '../include/util.php';
 
 $p = $_GET['page'] ?? '';
 
-// halaman cetak tampil tanpa layout panel
 if ($p == 'cetak-surat') {
     require_once 'cetak-surat.php';
     exit;
@@ -18,7 +17,6 @@ $judul = 'Si Desa | Admin';
 $namaUser = $_SESSION['nama'];
 $roleLabel = 'Perangkat Desa';
 
-// menu sidebar: halaman => [label, ikon] atau [label, ikon, [submenu halaman => [label, ikon]]]
 $menu = [
     '' => ['Dashboard', 'bi-speedometer2'],
     'pengumuman' => ['Pengumuman', 'bi-megaphone'],
@@ -29,12 +27,12 @@ $menu = [
     ]],
     'akun-warga' => ['Akun Warga', 'bi-person-lock'],
 ];
-// menu akun
+
 $menuAkun = [
     'ganti-password' => ['Ganti Password', 'bi-key'],
     'log-aktivitas' => ['Log Aktivitas', 'bi-clock-history'],
 ];
-// halaman form ikut menyalakan menu induknya
+
 $induk = [
     'tambah-pengumuman' => 'pengumuman', 'edit-pengumuman' => 'pengumuman', 'hapus-pengumuman' => 'pengumuman',
     'tambah-penduduk' => 'penduduk', 'edit-penduduk' => 'penduduk', 'hapus-penduduk' => 'penduduk',
@@ -44,7 +42,6 @@ $induk = [
 ];
 $aktif = $induk[$p] ?? $p;
 
-// satu item menu; submenu (jika ada) terbuka otomatis bila salah satu anaknya aktif
 function sidebar_item($page, $m, $aktif)
 {
     $adaSub = isset($m[2]);

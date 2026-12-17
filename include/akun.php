@@ -122,9 +122,6 @@ function foto_simpan($uid, $file)
     return move_uploaded_file($file['tmp_name'], $dir . 'user-' . (int) $uid . '.' . $ext) ? "" : "Foto gagal disimpan.";
 }
 
-/* ---------- Halaman akun (dulu inc/ganti-password) ---------- */
-
-// Halaman Ganti Password - dipakai admin & warga.
 function halaman_ganti_password()
 {
     global $db, $base, $roleLabel;

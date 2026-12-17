@@ -120,7 +120,6 @@ class Database
         }
     }
 
-    // SQL bebas. Pakai tanda ? untuk nilai dari user, jangan digabung langsung ke string.
     public function sql($sql, $params = [])
     {
         $query = $this->db->prepare($sql);

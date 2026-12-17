@@ -1,6 +1,6 @@
 <?php
 $tcari = trim($_POST['tcari'] ?? $_GET['tcari'] ?? '');
-$_GET['tcari'] = $tcari; // supaya kata kunci terbawa ke halaman berikutnya
+$_GET['tcari'] = $tcari;
 $per = 10;
 
 if ($tcari === '') {

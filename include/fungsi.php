@@ -1,7 +1,4 @@
 <?php
-/* Fungsi bantu umum */
-
-// escape output supaya aman dari XSS. Pakai h() setiap menampilkan data dari database.
 function h($s)
 {
     return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
@@ -13,7 +10,6 @@ function redirect($url)
     exit;
 }
 
-// proteksi halaman: hanya role tertentu yang boleh masuk
 function cek_login($role, $loginUrl)
 {
     if (!isset($_SESSION['login']) || !isset($_SESSION[$role])) {
@@ -21,7 +17,6 @@ function cek_login($role, $loginUrl)
     }
 }
 
-// CSRF
 function csrf_token()
 {
     if (empty($_SESSION['csrf'])) {
@@ -42,7 +37,6 @@ function csrf_check()
     }
 }
 
-// cek token pada link hapus (?token=...)
 function token_check()
 {
     if (!hash_equals(csrf_token(), (string) ($_GET['token'] ?? ''))) {
@@ -51,7 +45,6 @@ function token_check()
     }
 }
 
-// pesan sekali tampil (flash)
 function flash($pesan, $tipe = 'success')
 {
     $_SESSION['flash'] = ['pesan' => $pesan, 'tipe' => $tipe];
@@ -87,7 +80,6 @@ function badge_status($status)
     return '<span class="badge text-bg-' . ($warna[$status] ?? 'secondary') . '">' . h(ucfirst($status)) . '</span>';
 }
 
-// daftar jenis surat yang bisa diajukan warga
 function jenis_surat()
 {
     return [
@@ -101,8 +93,6 @@ function jenis_surat()
 }
 
 // ---------- Log aktivitas ----------
-// catat tindakan ke tabel log_aktivitas. Tidak pernah menggagalkan halaman (insert() menelan error).
-// $user boleh diisi manual (dipakai saat login, sebelum session terisi): ['id'=>, 'nama'=>, 'role'=>]
 function log_aktivitas($aksi, $keterangan = '', $user = null)
 {
     global $db;
@@ -118,7 +108,6 @@ function log_aktivitas($aksi, $keterangan = '', $user = null)
     ]);
 }
 
-// kategori pengaduan warga
 function kategori_pengaduan()
 {
     return ['Infrastruktur', 'Kebersihan & Lingkungan', 'Keamanan & Ketertiban', 'Pelayanan Desa', 'Lainnya'];

@@ -1,5 +1,4 @@
 <?php
-/* Halaman cetak surat (tanpa layout panel). Dipanggil dari admin/index.php */
 $id = (int) ($_GET['id'] ?? 0);
 $r = $id > 0 ? $db->sql("select s.*, p.nik, p.nama, p.jk, p.tempat_lahir, p.tgl_lahir, p.alamat, p.rt, p.rw, p.agama, p.pekerjaan, p.status_kawin
     from surat s join penduduk p on p.id = s.penduduk_id where s.id = ? and s.status = 'selesai'", [$id]) : [];

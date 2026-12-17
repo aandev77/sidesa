@@ -1,5 +1,4 @@
 <?php
-// contoh pemakaian class Database (sama seperti panduan.php di SIAKAD)
 require_once 'config.php';
 $db = new Database();
 
