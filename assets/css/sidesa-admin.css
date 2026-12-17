@@ -1,0 +1,214 @@
+/* SIDESA - penyesuaian tampilan panel admin & warga. Dimuat setelah adminlte.css (lihat layout_head() di config.php).
+   Warna mengikuti palet bawaan AdminLTE/Bootstrap; file ini hanya merapikan ukuran, jarak, dan sidebar. */
+
+/* palet GitHub: terang & gelap */
+[data-bs-theme="light"] {
+  --bs-body-bg: #ffffff; --bs-body-bg-rgb: 255, 255, 255;
+  --bs-tertiary-bg: #f6f8fa; --bs-tertiary-bg-rgb: 246, 248, 250;
+  --bs-secondary-bg: #eaeef2; --bs-secondary-bg-rgb: 234, 238, 242;
+  --bs-body-color: #1f2328; --bs-body-color-rgb: 31, 35, 40;
+  --bs-secondary-color: #656d76;
+  --bs-border-color: #d0d7de;
+}
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0d1117; --bs-body-bg-rgb: 13, 17, 23;
+  --bs-tertiary-bg: #0d1117; --bs-tertiary-bg-rgb: 13, 17, 23;
+  --bs-secondary-bg: #161b22; --bs-secondary-bg-rgb: 22, 27, 34;
+  --bs-body-color: #e6edf3; --bs-body-color-rgb: 230, 237, 243;
+  --bs-secondary-color: #8b949e;
+  --bs-border-color: #30363d;
+}
+[data-bs-theme="dark"] .card, [data-bs-theme="dark"] .dropdown-menu { --bs-card-bg: #161b22; --bs-dropdown-bg: #161b22; background-color: #161b22; }
+[data-bs-theme="dark"] .table { --bs-table-bg: transparent; --bs-table-striped-bg: rgba(177, 186, 196, .06); --bs-table-hover-bg: rgba(177, 186, 196, .1); }
+[data-bs-theme="dark"] .form-control, [data-bs-theme="dark"] .form-select { background-color: #0d1117; border-color: #30363d; }
+[data-bs-theme="dark"] .btn-outline-secondary { --bs-btn-color: #e6edf3; --bs-btn-border-color: #30363d; --bs-btn-hover-bg: #21262d; --bs-btn-hover-color: #e6edf3; }
+
+/* tombol tema (bulan/matahari) */
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; background: transparent;
+  border: 1px solid var(--bs-border-color); border-radius: .5rem;
+  color: var(--bs-body-color); cursor: pointer;
+}
+.theme-toggle:hover { border-color: #2f81f7; }
+.theme-toggle .ic-sun { display: none; }
+[data-bs-theme="dark"] .theme-toggle .ic-sun { display: block; }
+[data-bs-theme="dark"] .theme-toggle .ic-moon { display: none; }
+
+/* warna utama = biru Si Desa */
+:root, [data-bs-theme] {
+  --bs-primary: #2683c6;
+  --bs-primary-rgb: 38, 131, 198;
+  --bs-link-color: #2683c6;
+  --bs-link-color-rgb: 38, 131, 198;
+  --bs-link-hover-color: #1f6fa9;
+  --bs-link-hover-color-rgb: 31, 111, 169;
+}
+.btn-primary {
+  --bs-btn-bg: #2683c6; --bs-btn-border-color: #2683c6;
+  --bs-btn-hover-bg: #1f6fa9; --bs-btn-hover-border-color: #1f6fa9;
+  --bs-btn-active-bg: #1b6296; --bs-btn-active-border-color: #1b6296;
+  --bs-btn-disabled-bg: #2683c6; --bs-btn-disabled-border-color: #2683c6;
+}
+.btn-outline-primary {
+  --bs-btn-color: #2683c6; --bs-btn-border-color: #2683c6;
+  --bs-btn-hover-bg: #2683c6; --bs-btn-hover-border-color: #2683c6;
+  --bs-btn-active-bg: #2683c6; --bs-btn-active-border-color: #2683c6;
+}
+.text-bg-primary { background-color: #2683c6 !important; }
+.page-item.active .page-link { background-color: #2683c6; border-color: #2683c6; }
+
+body { font-size: .9375rem; }
+h1, h2, h3, h4, h5 { letter-spacing: -.01em; }
+
+/* ---------- Sidebar: abu gelap, menu aktif biru, teks lebih besar ---------- */
+.app-sidebar {
+  background: #161b22 !important; /* gelap ala GitHub */
+  box-shadow: none !important;
+  border-right: 0;
+}
+.sidebar-brand {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, .1) !important;
+}
+.sidebar-wrapper { padding-left: 0 !important; padding-right: 0 !important; }
+.sidebar-wrapper .sidebar-menu > .nav-item > .nav-link {
+  color: #d3d8de;
+  font-size: 1.05rem;
+  border-radius: 0;
+  margin: .1rem 0; /* tanpa margin kiri/kanan: blok biru penuh dari tepi kiri sampai kanan */
+  padding: .7rem 1.25rem;
+}
+.sidebar-wrapper .sidebar-menu > .nav-item > .nav-link .nav-icon { font-size: 1.2rem; min-width: 1.75rem; max-width: 1.75rem; }
+.sidebar-wrapper .sidebar-menu > .nav-item > .nav-link:hover,
+.sidebar-wrapper .sidebar-menu > .nav-item > .nav-link:focus {
+  color: #fff;
+  background-color: rgba(255, 255, 255, .1);
+}
+.sidebar-wrapper .sidebar-menu > .nav-item > .nav-link.active {
+  color: #fff;
+  background-color: #2683c6;
+  box-shadow: none;
+}
+/* submenu (Kependudukan, Layanan) */
+.sidebar-wrapper .nav-treeview { background: rgba(0, 0, 0, .18); }
+.sidebar-wrapper .nav-treeview > .nav-item > .nav-link {
+  color: #c2c9d1;
+  font-size: .98rem;
+  border-radius: 0;
+  margin: 0;
+  padding: .55rem 1.25rem .55rem 2.6rem;
+}
+.sidebar-wrapper .nav-treeview > .nav-item > .nav-link .nav-icon { font-size: 1rem; min-width: 1.5rem; max-width: 1.5rem; }
+.sidebar-wrapper .nav-treeview > .nav-item > .nav-link:hover,
+.sidebar-wrapper .nav-treeview > .nav-item > .nav-link:focus { color: #fff; background-color: rgba(255, 255, 255, .1); }
+.sidebar-wrapper .nav-treeview > .nav-item > .nav-link.active { color: #fff; background-color: #2683c6; box-shadow: none; }
+/* induk submenu yang terbuka: teks terang, tanpa blok biru penuh bila hanya anaknya aktif */
+.sidebar-wrapper .sidebar-menu > .nav-item.menu-open > .nav-link { color: #fff; }
+.sidebar-wrapper .sidebar-menu > .nav-item.menu-open > .nav-link.active { background-color: rgba(255, 255, 255, .08); }
+
+.sidebar-wrapper .nav-header {
+  color: #8b95a1;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  padding: 1.1rem 1.2rem .4rem;
+}
+.sidebar-wrapper label { font-size: .95rem; }
+
+/* logo teks Si Desa: "Si" putih, "Desa" biru */
+.sd-brand { display: flex; align-items: center; padding: .45rem 1.25rem; text-decoration: none !important; }
+.sd-logo { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.sd-logo .sd-si { color: #fff; }
+.sd-logo .sd-desa { color: #2f81f7; }
+
+/* ---------- Navbar, footer, dropdown ---------- */
+.app-header {
+  background: var(--bs-body-bg) !important;
+  border-bottom: 1px solid var(--bs-border-color) !important;
+  box-shadow: none !important;
+}
+.app-footer {
+  background: var(--bs-body-bg);
+  border-top: 1px solid var(--bs-border-color);
+  color: var(--bs-secondary-color);
+  font-size: .85rem;
+}
+.dropdown-menu { border-radius: .75rem; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+.user-menu > .dropdown-menu > .user-footer { padding: .75rem; background: transparent; }
+
+/* ---------- Header halaman ---------- */
+.app-content-header { padding: 1.25rem .5rem .5rem; }
+.app-content-header h1 { font-size: 1.5rem; font-weight: 600; }
+.app-content-header .breadcrumb { font-size: .8rem; margin: 0; }
+
+/* ---------- Kartu ---------- */
+.card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: .75rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+}
+.card-header { background: transparent; border-bottom: 1px solid var(--bs-border-color); padding: .85rem 1.25rem; }
+.card-title { font-size: 1rem; font-weight: 600; margin: 0; }
+.card-body { padding: 1.25rem; }
+.card-body.p-0 .table { margin-bottom: 0; }
+
+/* kartu diagram dashboard: tinggi sama, isi rata tengah */
+.chart-body { min-height: 330px; display: flex; align-items: center; justify-content: center; }
+.chart-body > * { width: 100%; }
+
+/* ---------- Kotak statistik (small-box AdminLTE) ---------- */
+.small-box { border-radius: .75rem; overflow: hidden; height: calc(100% - 1.5rem); display: flex; flex-direction: column; }
+.small-box .inner { flex: 1; padding: 1.1rem 1.25rem; }
+.small-box .inner h3 { font-size: 2.2rem; font-weight: 700; margin: 0 0 .25rem; }
+.small-box .inner p { margin: 0; font-size: .95rem; }
+.small-box .small-box-footer { padding: .45rem 1.25rem; font-size: .85rem; }
+.small-box .sb-icon { position: absolute; top: .8rem; right: 1.1rem; font-size: 3.2rem; line-height: 1; opacity: .22; pointer-events: none; }
+
+/* ---------- Tombol: satu skala ukuran untuk semua halaman ---------- */
+.btn {
+  --bs-btn-padding-y: .45rem;
+  --bs-btn-padding-x: .95rem;
+  --bs-btn-font-size: .875rem;
+  --bs-btn-font-weight: 500;
+  --bs-btn-border-radius: .5rem;
+  line-height: 1.5;
+}
+.btn-sm {
+  --bs-btn-padding-y: .3rem;
+  --bs-btn-padding-x: .65rem;
+  --bs-btn-font-size: .8125rem;
+  --bs-btn-border-radius: .4rem;
+}
+.btn-outline-secondary { --bs-btn-color: var(--bs-body-color); --bs-btn-border-color: var(--bs-border-color); }
+.btn-outline-secondary:hover { --bs-btn-hover-color: var(--bs-body-color); --bs-btn-hover-bg: var(--bs-tertiary-bg); }
+
+/* tombol aksi di tabel: sejajar, jarak sama */
+.aksi { display: flex; align-items: center; gap: .35rem; flex-wrap: nowrap; }
+.aksi form { margin: 0; }
+
+/* ---------- Form: tinggi sama dengan tombol ---------- */
+.form-label { font-size: .85rem; font-weight: 600; margin-bottom: .35rem; }
+.form-control, .form-select { font-size: .875rem; padding-top: .45rem; padding-bottom: .45rem; line-height: 1.5; }
+.form-control-sm, .form-select-sm { font-size: .8125rem; padding-top: .3rem; padding-bottom: .3rem; }
+.form-text { font-size: .78rem; }
+
+/* ---------- Tabel ---------- */
+.table > thead > tr > th {
+  background: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+  font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--bs-border-color);
+}
+.table > :not(caption) > * > * { padding: .7rem 1rem; }
+
+/* ---------- Badge, alert, progress ---------- */
+.badge { font-size: .72rem; font-weight: 600; padding: .4em .7em; border-radius: .4rem; }
+.alert { border-radius: .5rem; }
+.progress { height: 10px; border-radius: 99px; }
+
+/* ---------- Toolbar & tabel ---------- */
+.table .aksi .btn { white-space: nowrap; }
+.table-responsive { margin-bottom: 1rem; }
+.user-image { width: 2rem; height: 2rem; }

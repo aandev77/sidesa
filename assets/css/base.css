@@ -1,0 +1,191 @@
+/* base.css - dipakai bersama oleh halaman awal, login, dan daftar (Si Desa).
+   Isi: warna tema terang/gelap, logo, bar atas, tombol tema, dan gaya form login/daftar. Palet GitHub: terang & gelap, ganti lewat tombol bulan. */
+:root {
+  --blue: #2f81f7;
+  --blue-hover: #1f6feb;
+  --bg: #ffffff;
+  --card: #f6f8fa;
+  --field: #ffffff;
+  --line: #d0d7de;
+  --text: #1f2328;
+  --muted: #656d76;
+  --logo-si: #1f2328;
+}
+[data-bs-theme="dark"] {
+  --bg: #0d1117;
+  --card: #161b22;
+  --field: #0d1117;
+  --line: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --logo-si: #ffffff;
+}
+
+html, body { min-height: 100%; }
+
+body.auth-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.auth-page *, .auth-page *::before, .auth-page *::after { box-sizing: border-box; }
+.auth-page :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ---------- Logo teks ---------- */
+.sd-logo { font-weight: 800; letter-spacing: -.02em; line-height: 1; white-space: nowrap; }
+.sd-logo .sd-si { color: var(--logo-si); }
+.sd-logo .sd-desa { color: var(--blue); }
+
+/* ---------- Bar atas: logo mini (kiri) + tombol tema (kanan) ---------- */
+.auth-top {
+  position: fixed; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 24px;
+}
+.auth-mini { font-size: 1.35rem; text-decoration: none; }
+
+.theme-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+}
+.theme-toggle:hover { border-color: var(--blue); }
+.theme-toggle .ic-sun { display: none; }
+[data-bs-theme="dark"] .theme-toggle .ic-sun { display: block; }
+[data-bs-theme="dark"] .theme-toggle .ic-moon { display: none; }
+
+@media (prefers-reduced-motion: reduce) { .auth-page * { transition: none !important; } }
+
+/* ======================================================================
+   Form login & daftar (login.php, register.php)
+   Aturan bar atas di bagian ini dibatasi .auth-simple supaya tidak
+   mengubah bar atas halaman awal.
+   ====================================================================== */
+/* ---------- Login & daftar ---------- */
+.auth-box {
+  width: 100%; max-width: 400px; min-height: 100vh;
+  margin: 0 auto; padding: 72px 20px 32px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.auth-logo { align-self: center; margin-bottom: 24px; font-size: 2.4rem; text-decoration: none; }
+
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 28px;
+}
+.auth-title { margin: 0 0 4px; font-size: 1.35rem; font-weight: 700; color: var(--text); }
+.auth-sub { margin: 0 0 20px; color: var(--muted); font-size: .9rem; }
+
+.auth-field { margin-bottom: 16px; }
+.auth-field label { display: block; margin-bottom: 6px; font-size: .85rem; font-weight: 600; color: var(--text); }
+.auth-field small { display: block; margin-top: 5px; color: var(--muted); font-size: .78rem; }
+.auth-field input {
+  width: 100%;
+  padding: .6rem .8rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font: inherit; font-size: .95rem;
+  transition: border-color .15s, box-shadow .15s;
+}
+.auth-field input::placeholder { color: var(--muted); opacity: .7; }
+.auth-field input:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(47, 129, 247, .3); }
+
+.auth-pw { position: relative; }
+.auth-pw input { padding-right: 2.6rem; }
+.auth-eye {
+  position: absolute; top: 0; right: 0; bottom: 0; width: 2.6rem;
+  background: none; border: 0; color: var(--muted); cursor: pointer;
+}
+.auth-eye:hover { color: var(--text); }
+
+.auth-btn {
+  width: 100%; margin-top: 4px; padding: .65rem;
+  background: var(--blue-hover); border: 1px solid rgba(240, 246, 252, .1); border-radius: 6px;
+  color: #fff; font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer;
+  transition: background .15s;
+}
+.auth-btn:hover { background: #388bfd; }
+
+.auth-alert, .auth-box .alert {
+  margin: 0 0 16px; padding: .65rem .85rem; border-radius: 6px; font-size: .88rem; border: 1px solid;
+}
+.auth-alert-error { background: rgba(248, 81, 73, .1); border-color: rgba(248, 81, 73, .4); color: #f85149; }
+.auth-box .alert-success { background: rgba(46, 160, 67, .12); border-color: rgba(46, 160, 67, .45); color: #3fb950; }
+
+.auth-switch { margin: 20px 0 0; text-align: center; color: var(--muted); font-size: .9rem; }
+.auth-switch a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.auth-switch a:hover { text-decoration: underline; }
+
+.auth-back { align-self: center; margin-top: 20px; color: var(--muted); font-size: .88rem; text-decoration: none; }
+.auth-back:hover { color: var(--text); }
+
+/* ---------- Penyesuaian tampilan form (dulu login.css / register.css) ---------- */
+body.auth-page.auth-simple {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.auth-simple .sd-logo { font-family: inherit; font-weight: 800; letter-spacing: -.045em; }
+.auth-simple .auth-box { max-width: 400px; padding: 72px 20px 88px; }
+.auth-simple .auth-logo { margin-bottom: 8px; font-size: 2.5rem; }
+.auth-simple .auth-lead { margin: 0 0 32px; text-align: center; color: var(--muted); font-size: .95rem; }
+.auth-simple .auth-panel { padding: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.auth-simple .auth-field { margin-bottom: 18px; }
+.auth-simple .auth-field:last-of-type { margin-bottom: 8px; }
+.auth-simple .auth-field label { display: block; margin-bottom: 7px; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.auth-simple .auth-field input { height: 44px; padding: 0 .9rem; border-radius: 8px; font-size: .95rem; background: var(--field); }
+.auth-simple .auth-pw { position: relative; }
+.auth-simple .auth-pw input { padding-right: 4.6rem; }
+.auth-simple .auth-eye {
+  position: absolute; top: 7px; right: 7px; bottom: 7px; width: 52px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  font-family: inherit; font-size: .75rem; font-weight: 600; line-height: 1;
+  letter-spacing: .02em; color: var(--muted); cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+.auth-simple .auth-eye:hover { color: var(--blue); border-color: var(--blue); }
+[data-bs-theme="light"] .auth-simple .auth-eye { border-color: #afb8c1; background: #f6f8fa; }
+[data-bs-theme="light"] .auth-simple .auth-field input { border-color: #afb8c1; }
+[data-bs-theme="light"] .auth-simple .auth-panel { box-shadow: 0 1px 2px rgba(31, 35, 40, .06); }
+.auth-simple .auth-btn { height: 44px; margin-top: 8px; padding: 0; border-radius: 8px; font-size: .95rem; }
+.auth-simple .auth-error { margin: 0 0 18px; color: #f85149; font-size: .85rem; text-align: center; }
+.auth-simple .alert { margin: 0 0 18px; padding: 0; border: 0; background: none; font-size: .85rem; text-align: center; color: #3fb950; }
+.auth-simple .alert .btn-close { display: none; }
+.auth-simple .foot-note { position: fixed; left: 24px; bottom: 20px; margin: 0; font-size: .85rem; line-height: 1; color: var(--muted); }
+.auth-simple .foot-note a { color: var(--blue); font-weight: 600; text-decoration: none; }
+.auth-simple .foot-note a:hover { text-decoration: underline; }
+
+/* Header: theme dan tombol kembali sejajar di kanan atas */
+.auth-simple .auth-top {
+  position: fixed; top: 12px; right: 20px; z-index: 1000;
+  display: flex; align-items: center; justify-content: flex-end;
+}
+.auth-simple .auth-top > div { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.auth-simple .auth-top > div > button, .auth-simple .auth-top .auth-back {
+  box-sizing: border-box; width: 38px; min-width: 38px; height: 38px; min-height: 38px;
+  margin: 0; padding: 0; display: inline-flex; align-items: center;
+  justify-content: center; vertical-align: middle;
+}
+.auth-simple .auth-top .auth-back {
+  border: 1px solid var(--line); border-radius: 8px; background: var(--card);
+  color: var(--text); text-decoration: none; font-size: 1rem; transition: .2s ease;
+}
+.auth-simple .auth-top .auth-back:hover { background: var(--field); color: var(--blue); border-color: var(--blue); }
+
+@media (max-width: 576px) {
+  .auth-simple .auth-box { padding-top: 55px; }
+  .auth-simple .foot-note { left: 0; right: 0; text-align: center; bottom: 18px; }
+  .auth-simple .auth-top { top: 12px; right: 14px; }
+}
