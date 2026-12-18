@@ -1,10 +1,4 @@
 <?php
-/* Kerangka halaman, logo, dan tema */
-
-/* ---------- Kerangka halaman bersama (dulu inc/head, navbar, footer, scripts) ---------- */
-
-// isi <head>. Set $base ('' atau '../') dan $judul sebelum dipanggil.
-// $panel = true untuk halaman admin/warga (memuat tema panel), false untuk login/daftar.
 function layout_head($panel = false)
 {
     global $base, $judul;
@@ -45,11 +39,9 @@ function layout_head($panel = false)
 <?php
 }
 
-// navbar atas panel admin/warga. Butuh $base, $namaUser, $roleLabel.
 function layout_navbar()
 {
     global $base, $namaUser, $roleLabel;
-    $fotoUser = foto_url((int) ($_SESSION['uid'] ?? 0), $base);
     ?>
       <nav class="app-header navbar navbar-expand bg-body">
         <div class="container-fluid">
@@ -64,15 +56,13 @@ function layout_navbar()
           <ul class="navbar-nav ms-auto">
             <li class="nav-item d-flex align-items-center me-2"><?= theme_toggle() ?></li>
 
-            <!--begin::User Menu Dropdown-->
             <li class="nav-item dropdown user-menu">
               <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
-                <img src="<?= h($fotoUser) ?>" class="user-image rounded-circle shadow" style="object-fit:cover" alt="<?= h($namaUser) ?>" />
+                <i class="bi bi-person-circle fs-5"></i>
                 <span class="d-none d-xl-inline"><?= h($namaUser) ?></span>
               </a>
               <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
                 <li class="user-header text-bg-secondary">
-                  <img src="<?= h($fotoUser) ?>" class="rounded-circle shadow" style="width:90px;height:90px;object-fit:cover" alt="<?= h($namaUser) ?>" />
                   <p>
                     <?= h($namaUser) ?>
                     <small><?= h($roleLabel) ?></small>
@@ -84,14 +74,12 @@ function layout_navbar()
                 </li>
               </ul>
             </li>
-            <!--end::User Menu Dropdown-->
           </ul>
         </div>
       </nav>
 <?php
 }
 
-// footer panel.
 function layout_footer()
 {
     ?>
@@ -101,7 +89,6 @@ function layout_footer()
 <?php
 }
 
-// script bersama di akhir <body>. Set $base sebelum dipanggil.
 function layout_scripts()
 {
     global $base;
@@ -148,14 +135,11 @@ function layout_scripts()
 <?php
 }
 
-// logo teks Si Desa ("Si" putih, "Desa" biru). Dipakai di halaman awal, login, daftar, dan sidebar.
 function logo_sidesa($kelas = '')
 {
     return '<span class="sd-logo ' . h($kelas) . '"><span class="sd-si">Si</span> <span class="sd-desa">Desa</span></span>';
 }
 
-// ---------- Tema terang/gelap (gaya GitHub) ----------
-// disimpan di localStorage 'lte-theme' (sama dengan AdminLTE), dipakai halaman awal, login, daftar, dan panel
 function theme_init_script()
 {
     ?>
@@ -173,7 +157,6 @@ function theme_init_script()
 <?php
 }
 
-// tombol bulan/matahari untuk ganti tema. $kelas = kelas CSS tambahan
 function theme_toggle($kelas = 'theme-toggle')
 {
     return '<button type="button" class="' . h($kelas) . '" data-theme-toggle aria-label="Ganti tema terang/gelap" title="Ganti tema">'
@@ -182,7 +165,6 @@ function theme_toggle($kelas = 'theme-toggle')
         . '</button>';
 }
 
-// handler tombol tema; letakkan di akhir <body>
 function theme_toggle_script()
 {
     ?>
@@ -199,7 +181,6 @@ function theme_toggle_script()
 <?php
 }
 
-// header judul + breadcrumb. Dipakai semua halaman panel (termasuk dashboard).
 function page_header($judul)
 {
     ?>
@@ -236,7 +217,6 @@ function page_footer()
 <?php
 }
 
-// kerangka halaman berisi satu card, dipakai admin & warga
 function page_start($judul, $cardTitle = '')
 {
     page_header($judul);
