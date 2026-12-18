@@ -212,3 +212,20 @@ h1, h2, h3, h4, h5 { letter-spacing: -.01em; }
 .table .aksi .btn { white-space: nowrap; }
 .table-responsive { margin-bottom: 1rem; }
 .user-image { width: 2rem; height: 2rem; }
+
+/* ---------- Dashboard: tabel Permohonan Surat Terbaru (mobile) ---------- */
+@media (max-width: 767.98px) {
+  .tbl-terbaru, .tbl-terbaru tbody, .tbl-terbaru tr, .tbl-terbaru td { display: block; width: 100%; }
+  .tbl-terbaru thead { display: none; }
+  .tbl-terbaru > tbody > tr {
+    display: grid; grid-template-columns: 1fr auto; column-gap: .75rem; row-gap: .15rem;
+    padding: .7rem 1rem; border-bottom: 1px solid var(--bs-border-color);
+  }
+  .tbl-terbaru > tbody > tr:last-child { border-bottom: 0; }
+  .tbl-terbaru > tbody > tr > td { padding: 0; border: 0; background: transparent; box-shadow: none; word-break: break-word; }
+  .tbl-terbaru td.t-jenis { grid-column: 1; grid-row: 1; font-weight: 600; }
+  .tbl-terbaru td.t-status { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .tbl-terbaru td.t-nama { grid-column: 1; grid-row: 2; font-size: .875rem; }
+  .tbl-terbaru td.t-tgl { grid-column: 1; grid-row: 3; font-size: .8rem; color: var(--bs-secondary-color); }
+  .tbl-terbaru td.t-kosong { grid-column: 1 / -1; text-align: center; }
+}
