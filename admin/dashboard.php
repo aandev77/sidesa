@@ -91,24 +91,26 @@ foreach ($db->sql("select date_format(waktu, '%Y-%m') ym, count(*) c from surat 
           <div class="card-tools"><a href="./?page=surat" class="btn btn-outline-secondary btn-sm">Lihat semua</a></div>
         </div>
         <div class="card-body p-0">
-          <table class="table table-striped table-hover mb-0">
+          <div class="table-responsive">
+          <table class="table table-striped table-hover mb-0 tbl-terbaru">
   <thead>
             <tr><th>Tanggal</th><th>Pemohon</th><th>Jenis Surat</th><th>Status</th></tr>
   </thead>
   <tbody>
             <?php foreach ($terbaru as $d) { ?>
               <tr>
-                <td><?= tgl_indo($d['waktu']) ?></td>
-                <td><?= h($d['nama']) ?></td>
-                <td><a href="./?page=detail-surat&id=<?= (int) $d['id'] ?>"><?= h($d['jenis']) ?></a></td>
-                <td><?= badge_status($d['status']) ?></td>
+                <td class="t-tgl"><?= tgl_indo($d['waktu']) ?></td>
+                <td class="t-nama"><?= h($d['nama']) ?></td>
+                <td class="t-jenis"><a href="./?page=detail-surat&id=<?= (int) $d['id'] ?>"><?= h($d['jenis']) ?></a></td>
+                <td class="t-status"><?= badge_status($d['status']) ?></td>
               </tr>
             <?php } ?>
             <?php if (count($terbaru) == 0) { ?>
-              <tr><td colspan="4" class="text-center text-secondary">Belum ada permohonan surat.</td></tr>
+              <tr><td colspan="4" class="t-kosong text-center text-secondary">Belum ada permohonan surat.</td></tr>
             <?php } ?>
   </tbody>
 </table>
+          </div>
         </div>
       </div>
 <?php page_footer(); ?>
